@@ -10,6 +10,9 @@
 	"entrypoints": {
 		"client": [
 			"dev.keybindmods.keybindprofiles.KeybindProfiles"
+		],
+		"modmenu": [
+			"dev.keybindmods.keybindprofiles.ModMenuEntry"
 		]
 	},
 	"mixins": [
@@ -22,6 +25,7 @@
 		"keybindmodslib": "*"
 	},
 	"suggests": {
+		"modmenu": "*",
 		"multikeybinds": "*"
 	}
 }

@@ -90,6 +90,11 @@ public final class KeybindProfiles implements ClientModInitializer {
 		Mc.open(new ProfilesUi(Mc.INSTANCE), parent);
 	}
 
+	/** The mod's screen, for Mod Menu's settings button. */
+	public static Screen createScreen(final Screen parent) {
+		return Mc.screen(new ProfilesUi(Mc.INSTANCE), parent);
+	}
+
 	public static String buttonLabel() {
 		return Mc.INSTANCE.translate("keybindprofiles.open", ProfileManager.active().name);
 	}

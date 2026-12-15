@@ -14,7 +14,7 @@ API.
 
 Lets one key or mouse button activate any number of actions at once, without unbinding the actions' own keys.
 
-Options > Controls > Key Binds > **Multi Keybinds...** — add a trigger key, then add the actions it should activate.
+Options > Controls > Key Binds > **Multi Keybinds...** — add a trigger key, then add the actions it should activate. The settings button next to Multi Keybinds in Mod Menu (1.14+) opens the same screen.
 
 The same action can be added more than once. Each action has a **wait** box: the time in milliseconds before that step runs, counted from the step above it (0 = together with it). Waits are rounded to game ticks (50 ms). If the trigger key is let go before a waiting step runs, that step is pressed as a short tap.
 
@@ -24,7 +24,7 @@ Saved in `config/multikeybinds.json`.
 
 Saves your key binds as named profiles and switches between them.
 
-Options > Controls > Key Binds > **Profile: ...** — create, rename, delete and switch profiles. The active profile always follows the changes you make to your key binds. Three hotkeys (next profile, previous profile, open profiles) are unbound by default and stay the same in every profile.
+Options > Controls > Key Binds > **Profile: ...** — create, rename, delete and switch profiles (also from the settings button next to Keybind Profiles in Mod Menu). The active profile always follows the changes you make to your key binds. Three hotkeys (next profile, previous profile, open profiles) are unbound by default and stay the same in every profile.
 
 With Multi Keybinds installed, each profile also keeps its own multi keybinds.
 

@@ -78,4 +78,9 @@ public final class MultiKeybinds implements ClientModInitializer {
 	public static void openScreen(final Screen parent) {
 		Mc.open(new MultiBindsUi(Mc.INSTANCE, McPlatform.INSTANCE), parent);
 	}
+
+	/** The mod's screen, for Mod Menu's settings button. */
+	public static Screen createScreen(final Screen parent) {
+		return Mc.screen(new MultiBindsUi(Mc.INSTANCE, McPlatform.INSTANCE), parent);
+	}
 }

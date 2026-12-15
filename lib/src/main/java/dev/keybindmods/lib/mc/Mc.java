@@ -111,6 +111,11 @@ public final class Mc implements Host {
 		setScreen(new UiAdapter(screen, screen()));
 	}
 
+	/** A vanilla screen showing {@code screen} that goes back to {@code parent} when it closes (for Mod Menu's settings button). */
+	public static Screen screen(final UiScreen screen, final Screen parent) {
+		return new UiAdapter(screen, parent);
+	}
+
 	/** Shows {@code screen}, coming back to {@code parent} when it closes. */
 	public static void open(final UiScreen screen, final Screen parent) {
 		setScreen(new UiAdapter(screen, parent));
