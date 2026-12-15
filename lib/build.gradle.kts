@@ -23,6 +23,13 @@ val javaVersion: Int = when {
     else -> 8
 }
 
+// Mod Menu's two interfaces (see modmenu-stubs/README.md): compiled with the mod but left out of the
+// jar, so the settings button needs no Mod Menu jar per Minecraft version and Mod Menu stays optional
+val modmenuStubs = branch != "lib"
+if (modmenuStubs) {
+    sourceSets.main { java.srcDir(rootProject.file("modmenu-stubs")) }
+}
+
 dependencies {
     minecraft("com.mojang:minecraft:$mc")
     loomx.applyMojangMappings()
@@ -85,5 +92,6 @@ tasks {
 
     withType<Jar>().configureEach {
         from(rootProject.file("LICENSE"))
+        if (modmenuStubs) exclude("com/terraformersmc/**", "io/github/prospector/**")
     }
 }
