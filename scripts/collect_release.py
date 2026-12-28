@@ -7,7 +7,8 @@ builds.json (read by MC OS and its updater):
 {"mod_version": "1.2.0",
  "builds": [{"minecraft": "1.21.1", "loader": "fabric",
              "files": [{"name": "multi-keybinds-1.2.0+1.21.1-fabric.jar", "sha512": "..."}, ...],
-             "modrinth_requires": []}]}
+             "modrinth_requires": []}],
+ "side": "client"}   (client, server or both: where the mod is meant to run)
 One entry per exact Minecraft release; several entries can share the same jar contents.
 Loader "fabric" is Fabric Loader (1.14 and newer); "ornithe" is Fabric Loader with Ornithe's
 intermediary mappings (the legacy/ build, versions before 1.14).
@@ -17,6 +18,7 @@ import json
 import pathlib
 import shutil
 import sys
+import zipfile
 import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -33,7 +35,7 @@ def main() -> None:
     builds = []
     for build_dir, loader in BUILDS:
         builds += collect(build_dir, loader, mod_version, dist)
-    (dist / "builds.json").write_text(json.dumps({"mod_version": mod_version, "builds": builds}, indent=2) + "\n")
+    (dist / "builds.json").write_text(json.dumps({"mod_version": mod_version, "side": side_of(sorted(dist.glob("*.jar"))), "builds": builds}, indent=2) + "\n")
     print(f"{len(builds)} Minecraft releases, {len(list(dist.glob('*.jar')))} jars in {dist}")
 
 
@@ -55,6 +57,21 @@ def collect(build_dir: pathlib.Path, loader: str, mod_version: str, dist: pathli
                 files.append({"name": name, "sha512": hashlib.sha512(built.read_bytes()).hexdigest()})
             builds.append({"minecraft": release, "loader": loader, "files": files, "modrinth_requires": []})
     return builds
+
+
+def side_of(jars) -> str:
+    """Where the mod is meant to run: "client" (players' games only, e.g. keybinds), "server"
+    (servers only) or "both". Read from each jar's fabric.mod.json "environment"; MC OS Server
+    only offers "server" and "both" mods, and the launcher's game instances skip "server" ones."""
+    sides = set()
+    for jar in jars:
+        try:
+            with zipfile.ZipFile(jar) as z:
+                env = json.loads(z.read("fabric.mod.json")).get("environment", "*")
+        except (KeyError, ValueError, zipfile.BadZipFile):
+            env = "*"
+        sides.add({"client": "client", "server": "server"}.get(env, "both"))
+    return sides.pop() if len(sides) == 1 else "both"
 
 
 if __name__ == "__main__":
