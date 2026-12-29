@@ -4,7 +4,7 @@ loomx.loom_version = "1.19-SNAPSHOT"
 
 ["26.4"]
 mod.mc_compat = "~26.4"
-mod.mc_releases = ["26.4"]
+mod.mc_releases = ["26.4.1", "26.4"]
 
 ["26.3"]
 mod.mc_compat = "~26.3"

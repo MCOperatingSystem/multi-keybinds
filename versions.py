@@ -7,7 +7,7 @@ Each node is (version built against, [every release the jars are published for],
 import re
 
 NODES = [
-    ("26.4", ["26.4"], "~26.4"),
+    ("26.4", ["26.4.1", "26.4"], "~26.4"),
     ("26.3", ["26.3"], "~26.3"),
     ("26.2", ["26.2"], "~26.2"),
     ("26.1.2", ["26.1.2"], "26.1.2"),
