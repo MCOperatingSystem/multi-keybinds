@@ -1,10 +1,10 @@
 # Keybind Mods
 
 Two client-side mods for Minecraft. They work on their own and together, and they are built for every
-release from **1.3.1 to 26.4** (97 Minecraft versions). They need nothing but Fabric Loader: no Fabric
+release from **1.3.1 to 26.4.1** (98 Minecraft versions). They need nothing but Fabric Loader: no Fabric
 API.
 
-- 1.14 – 26.4: [Fabric](https://fabricmc.net) (`-fabric` jars).
+- 1.14 – 26.4.1: [Fabric](https://fabricmc.net) (`-fabric` jars).
 - 1.3.1 – 1.13.2: [Ornithe](https://ornithemc.net), which is Fabric Loader for old versions (`-ornithe`
   jars). Ornithe Standard Libraries are not needed.
 - Beta, alpha and classic are not supported yet: key binds there are only a name and a key, with no
